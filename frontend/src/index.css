@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  /* ── Dark mode (default) ── */
+  body {
+    @apply bg-ink-900 text-gray-100 font-body;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* ── Light mode ── */
+  html.light body {
+    background-color: #f0f4ff;
+    color: #1a1f36;
+  }
+
+  h1, h2, h3 { @apply font-display; }
+
+  html.light h1, html.light h2, html.light h3 {
+    color: #1a1f36;
+  }
+}
+
+@layer components {
+  /* ─── Card ─────────────────────────────────────── */
+  .card {
+    @apply bg-ink-800 border border-ink-600 rounded-2xl;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  html.light .card {
+    background-color: #ffffff;
+    border-color: #e2e8f8;
+    box-shadow: 0 1px 4px rgba(99,115,177,0.08);
+  }
+
+  /* ─── Primary button ────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5
+           bg-gold-400 hover:bg-gold-500
+           text-ink-900 font-semibold rounded-xl
+           transition-all duration-150 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2 focus:ring-offset-ink-900;
+  }
+  html.light .btn-primary {
+    background-color: #4f6ef7;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(79,110,247,0.3);
+  }
+  html.light .btn-primary:hover {
+    background-color: #3b5ce4;
+  }
+
+  /* ─── Ghost button ───────────────────────────────── */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2.5
+           border border-ink-500 hover:border-gold-400 hover:text-gold-400
+           text-gray-300 font-medium rounded-xl
+           transition-all duration-150 active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2 focus:ring-offset-ink-900;
+  }
+  html.light .btn-ghost {
+    border-color: #c7d2f0;
+    color: #4a5568;
+    background-color: #ffffff;
+  }
+  html.light .btn-ghost:hover {
+    border-color: #4f6ef7;
+    color: #4f6ef7;
+    background-color: #f0f4ff;
+  }
+
+  /* ─── Danger button ─────────────────────────────── */
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2
+           bg-red-600/20 hover:bg-red-600/40 border border-red-600/40
+           text-red-400 font-medium rounded-xl
+           transition-all duration-150 active:scale-95;
+  }
+  html.light .btn-danger {
+    background-color: #fff0f0;
+    border-color: #fca5a5;
+    color: #dc2626;
+  }
+
+  /* ─── Form input ────────────────────────────────── */
+  .form-input {
+    @apply w-full bg-ink-700 border border-ink-500
+           focus:border-gold-400 focus:ring-1 focus:ring-gold-400
+           text-gray-100 placeholder:text-gray-500
+           rounded-xl px-4 py-2.5 text-sm
+           transition-colors duration-150 outline-none;
+  }
+  html.light .form-input {
+    background-color: #ffffff;
+    border-color: #c7d2f0;
+    color: #1a1f36;
+    box-shadow: 0 1px 3px rgba(99,115,177,0.08);
+  }
+  html.light .form-input::placeholder {
+    color: #a0aec0;
+  }
+  html.light .form-input:focus {
+    border-color: #4f6ef7;
+    box-shadow: 0 0 0 3px rgba(79,110,247,0.15);
+  }
+
+  /* ─── Label ─────────────────────────────────────── */
+  .form-label {
+    @apply block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-1.5;
+  }
+  html.light .form-label {
+    color: #6b7a99;
+  }
+
+  /* ─── Status badge ──────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5
+           text-xs font-semibold rounded-full;
+  }
+  .badge-paid    { @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+  .badge-sent    { @apply bg-blue-500/20    text-blue-400    border border-blue-500/30;    }
+  .badge-partial { @apply bg-amber-500/20   text-amber-400   border border-amber-500/30;   }
+  .badge-overdue { @apply bg-red-500/20     text-red-400     border border-red-500/30;     }
+  .badge-draft   { @apply bg-gray-500/20    text-gray-400    border border-gray-500/30;    }
+
+  html.light .badge-paid    { background-color: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+  html.light .badge-sent    { background-color: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+  html.light .badge-partial { background-color: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  html.light .badge-overdue { background-color: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  html.light .badge-draft   { background-color: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+  /* ─── Table ─────────────────────────────────────── */
+  .data-table { @apply w-full text-sm; }
+  .data-table thead tr { @apply border-b border-ink-600; }
+  .data-table thead th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-widest text-gray-500;
+  }
+  .data-table tbody tr {
+    @apply border-b border-ink-600/50 hover:bg-ink-700/60 transition-colors;
+  }
+  .data-table tbody td { @apply px-4 py-3.5 text-gray-300; }
+
+  html.light .data-table thead tr { border-color: #e2e8f8; }
+  html.light .data-table thead th { color: #6b7a99; }
+  html.light .data-table tbody tr {
+    border-color: #eef1fb;
+  }
+  html.light .data-table tbody tr:hover {
+    background-color: #f5f8ff;
+  }
+  html.light .data-table tbody td { color: #374151; }
+
+  /* ─── Sidebar link ──────────────────────────────── */
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl
+           text-gray-400 hover:text-gray-100 hover:bg-ink-700
+           transition-all duration-150 font-medium text-sm;
+  }
+  .nav-link.active {
+    @apply bg-gold-400/10 text-gold-400 border border-gold-400/20;
+  }
+  html.light .nav-link {
+    color: #6b7a99;
+  }
+  html.light .nav-link:hover {
+    color: #1a1f36;
+    background-color: #e8eeff;
+  }
+  html.light .nav-link.active {
+    background-color: #eef1ff;
+    color: #4f6ef7;
+    border-color: #c7d2f8;
+  }
+}
+
+/* ─── Light mode sidebar ────────────────────────────── */
+html.light aside,
+html.light nav {
+  background-color: #ffffff !important;
+  border-right-color: #e2e8f8 !important;
+}
+
+html.light aside .text-gray-400 { color: #6b7a99; }
+html.light aside .text-gray-300 { color: #374151; }
+html.light aside .text-gray-100 { color: #1a1f36; }
+html.light aside .text-gray-500 { color: #9ca3af; }
+
+/* ─── Light mode stat cards ─────────────────────────── */
+html.light .bg-ink-800 {
+  background-color: #ffffff !important;
+}
+html.light .bg-ink-700 {
+  background-color: #f5f8ff !important;
+}
+html.light .bg-ink-900 {
+  background-color: #f0f4ff !important;
+}
+html.light .border-ink-600 {
+  border-color: #e2e8f8 !important;
+}
+html.light .border-ink-500 {
+  border-color: #c7d2f0 !important;
+}
+
+/* ─── Light mode text overrides ─────────────────────── */
+html.light .text-gray-100 { color: #1a1f36!important; }
+html.light .text-gray-200 { color: #374151!important; }
+html.light .text-gray-300 { color: #4a5568!important; }
+html.light .text-gray-400 { color: #6b7a99!important; }
+html.light .text-gray-500 { color: #9ca3af!important; }
+html.light .text-gold-400 { color: #4f6ef7!important; }
+html.light .text-gold-500 { color: #3b5ce4!important; }
+
+/* ─── Light mode gold accent → indigo ───────────────── */
+html.light .bg-gold-400\/10 { background-color: #eef1ff!important; }
+html.light .border-gold-400\/20 { border-color: #c7d2f8!important; }
+html.light .bg-gold-400 { background-color: #4f6ef7!important; }
+html.light .bg-gold-500 { background-color: #3b5ce4!important; }
+
+/* ─── Light mode overdue / alert banners ────────────── */
+html.light .bg-red-900\/30 { background-color: #fff0f0!important; }
+html.light .border-red-700\/50 { border-color: #fca5a5!important; }
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #2e3448; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #f5c842; }
+
+html.light ::-webkit-scrollbar-thumb { background: #c7d2f0; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #4f6ef7; }
+
+/* ─── Page fade-in ──────────────────────────────────── */
+.page-enter {
+  animation: fadeUp 0.3s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
